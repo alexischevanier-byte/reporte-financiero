@@ -1,0 +1,10 @@
+cliente,fecha,ventas,costo
+Cliente A,2026-07-01,12500,8200
+Cliente B,2026-07-02,8700,5900
+Cliente C,2026-07-03,ERROR,9800
+Cliente A,2026-07-04,11200,7500
+Cliente D,fecha_invalida,6400,4100
+Cliente B,2026-07-06,9800,
+Cliente E,2026-07-07,18100,11700
+Cliente C,2026-07-08,13600,8900
+Cliente C,2026-07-08,13600,8900
