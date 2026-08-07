@@ -4,19 +4,23 @@ from src.transform import transformar_datos
 from src.metrics import calcular_metricas
 from src.report import generar_reporte
 
-datos = obtener_datos()
+def main():
+    datos = obtener_datos()
 
-datos_validos = validar_datos(datos)
+    datos_validos = validar_datos(datos)
 
-if datos_validos == False:
-    print("Los datos no son válidos. Se detiene el proceso.")
-    raise SystemExit
+    if datos_validos == False:
+        print("Los datos no son válidos. Se detiene el proceso.")
+        raise SystemExit
 
-datos = transformar_datos(datos)
+    datos = transformar_datos(datos)
 
-metricas = calcular_metricas(datos)
-print("Métricas calculadas:", metricas)
+    metricas = calcular_metricas(datos)
+    print("Métricas calculadas:", metricas)
 
 
-generar_reporte(datos, metricas)
+    generar_reporte(datos, metricas)
+
+if __name__ == "__main__":
+    main()
 
