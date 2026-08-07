@@ -1,21 +1,30 @@
-def transformar_fechas():
-    print("Transformando fechas...")
+import pandas as pd
+
+def transformar_fechas(datos):
+    datos['fecha'] = pd.to_datetime(datos['fecha'], format='%Y-%m-%d')
+    return datos
+
+def convertir_tipos(datos):
+    datos['ventas'] = pd.to_numeric(datos['ventas']).astype(float)
+    datos['costo'] = pd.to_numeric(datos['costo']).astype(float)
+    return datos
 
 
-def transformar_tipos():
-    print("Convirtiendo tipos de datos...")
+def limpiar_textos(datos):
+    datos['cliente'] = datos['cliente'].str.strip().str.title()
+    return datos
 
 
-def limpiar_textos():
-    print("Estandarizando textos...")
+def eliminar_duplicados(datos):
+    datos = datos.drop_duplicates()
+    datos = datos.reset_index(drop=True)
+    return datos
 
 
-def tratar_nulos():
-    print("Tratando valores nulos...")
+def transformar_datos(datos):
+    datos = transformar_fechas(datos)
+    datos = convertir_tipos(datos)
+    datos = limpiar_textos(datos)
+    datos = eliminar_duplicados(datos)
 
-
-def transformar_datos():
-    transformar_fechas()
-    transformar_tipos()
-    limpiar_textos()
-    tratar_nulos()
+    return datos

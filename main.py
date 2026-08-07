@@ -11,6 +11,12 @@ datos_validos = validar_datos(datos)
 if datos_validos == False:
     print("Los datos no son válidos. Se detiene el proceso.")
     raise SystemExit
-#transformar_datos()
-#calcular_metricas()
-#generar_reporte()
+
+datos = transformar_datos(datos)
+
+metricas = calcular_metricas(datos)
+print("Métricas calculadas:", metricas)
+
+
+generar_reporte(datos, metricas)
+
