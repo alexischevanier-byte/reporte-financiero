@@ -1,4 +1,5 @@
 import pandas as pd
+import logging
 
 def generar_reporte(datos, metricas):
     df_metricas = pd.DataFrame(
@@ -16,17 +17,17 @@ def generar_reporte(datos, metricas):
                 sheet_name='Datos Procesados',
                 index=False
             )
-    
+
             df_metricas.to_excel(
                 writer, 
                 sheet_name='Métricas', 
                 index=False
             )
 
-        print(f"Reporte generado y guardado en: {ruta_salida}")
+        logging.info(f"Reporte generado y guardado en: {ruta_salida}")
 
     except PermissionError:
-        print(f"No se puede guardar el archivo '{ruta_salida}'. Verifique que el archivo no esté abierto.")
+        logging.error(f"No se puede guardar el archivo '{ruta_salida}'. Verifique que el archivo no esté abierto.")
         raise SystemExit
     
 

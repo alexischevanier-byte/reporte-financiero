@@ -1,13 +1,14 @@
 import pandas as pd
+import logging
 
 def validar_columnas(datos):
     columnas_requeridas = ['cliente', 'fecha', 'ventas', 'costo']
 
     if all(columna in datos.columns for columna in columnas_requeridas):
-        print("Columnas correctas")
+        logging.info("Columnas correctas")
         return True
     else:
-        print("Columnas incorrectas. Se requieren las siguientes columnas: ", columnas_requeridas)
+        logging.error("Columnas incorrectas. Se requieren las siguientes columnas: %s", columnas_requeridas)
         return False
 
 
@@ -15,19 +16,19 @@ def validar_columnas(datos):
 def validar_nulos(datos):
     total_nulos = datos.isnull().sum().sum()
     if total_nulos > 0:
-        print(f"Existen {total_nulos} valores nulos en el DataFrame")
+        logging.error(f"Existen {total_nulos} valores nulos en el DataFrame")
         return False
     else:
-        print("No existen valores nulos en el DataFrame")
+        logging.info("No existen valores nulos en el DataFrame")
         return True
 
 
 def validar_duplicados(datos):
     total_duplicados = datos.duplicated().sum()
     if total_duplicados > 0:
-        print(f"Existen {total_duplicados} filas duplicadas en el DataFrame")
+        logging.warning(f"Existen {total_duplicados} filas duplicadas en el DataFrame")
     else:
-        print("No existen filas duplicadas en el DataFrame")
+        logging.info("No existen filas duplicadas en el DataFrame")
 
 
 def validar_tipos(datos):
@@ -41,17 +42,18 @@ def validar_tipos(datos):
     errores_fecha = fecha_convertida.isnull().sum()
 
     if errores_ventas > 0:
-        print(f"Existen {errores_ventas} valores invalidos en ventas")
+        logging.error(f"Existen {errores_ventas} valores invalidos en ventas")
     
     if errores_costo > 0:
-        print(f"Existen {errores_costo} valores invalidos en costo")
+        logging.error(f"Existen {errores_costo} valores invalidos en costo")
     
     if errores_fecha > 0:
-        print(f"Existen {errores_fecha} valores invalidos en fecha")
+        logging.error(f"Existen {errores_fecha} valores invalidos en fecha")
 
     if errores_ventas > 0 or errores_costo > 0 or errores_fecha > 0:
         return False
 
+    logging.info("Tipos de datos validados correctamente")
     return True
 
 def validar_datos(datos):

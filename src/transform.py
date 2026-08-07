@@ -1,4 +1,5 @@
 import pandas as pd
+import logging
 
 def transformar_fechas(datos):
     datos['fecha'] = pd.to_datetime(datos['fecha'], format='%Y-%m-%d')
@@ -27,4 +28,5 @@ def transformar_datos(datos):
     datos = limpiar_textos(datos)
     datos = eliminar_duplicados(datos)
 
+    logging.info("Datos transformados correctamente")
     return datos

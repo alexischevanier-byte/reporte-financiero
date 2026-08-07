@@ -1,4 +1,4 @@
-import pandas as pd
+import logging
 
 
 def calcular_ventas_totales(datos):
@@ -70,6 +70,7 @@ def calcular_metricas(datos):
     cliente_mayor_venta = calcular_cliente_mayor_venta_acumulada(datos)
     cliente_venta_maxima = calcular_cliente_venta_maxima(datos)
 
+    logging.info("Metricas calculadas correctamente")
     return {
         "ventas_totales": ventas_totales,
         "costos_totales": costos_totales,

@@ -1,11 +1,13 @@
 import pandas as pd
+import logging
 
 def obtener_datos():
     try:
         datos = pd.read_csv('data/input/ventas.csv')
+        logging.info("Datos cargados correctamente")
         return datos
     except FileNotFoundError:
-        print("Archivo de datos no encontrado. Asegúrese de que 'ventas.csv' esté en la carpeta 'data/input'.")
+        logging.error("Archivo de datos no encontrado., Asegurese de que 'ventas.csv' esté en 'data/input'.")
         raise SystemExit
 
     
